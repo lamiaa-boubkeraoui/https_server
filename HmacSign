@@ -1,0 +1,23 @@
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.util.Base64;
+
+public class HmacSign {
+public static void main(String[] args) throws Exception {
+String secretKey = "mySecretKey123";
+String message = "Ceci est un document à signer.";
+
+Mac hmac = Mac.getInstance( algorithm: "HmacSHA256");
+SecretKeySpec keySpec = new SecretKeySpec(secretKey.getBytes(),
+hmac.init(keySpec);
+
+byte[] signature= hmac.doFinal(message.getBytes());
+String encodedSignature = Base64.getEncoder().encodeToString(signature);
+
+System.out.println("Document : " + message);
+System.out.println("Signature HMAC : " + encodedSignature);
+
+algorithm: "HmacSHA256");
+
+ }
+}

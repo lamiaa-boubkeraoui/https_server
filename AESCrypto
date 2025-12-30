@@ -1,0 +1,34 @@
+import java.security.cert.X509Certificate;
+import java.util.Base64;
+
+public class AESCrypto {
+  public static void main(String[] args) throws Exception {
+// Charger la clé publique depuis certificate.cert
+FileInputStream fis = new FileInputStream( name: "certificate.cert");
+CertificateFactory cf = CertificateFactory.getInstance( type: "X.509");
+X509Certificate cert = (X509Certificate) cf.generateCertificate(fis);
+PublicKey publicKey = cert.getPublicKey();
+
+String message = "Devoir 3A LIA";
+
+// Chiffrement RSA avec la clé publique
+Cipher encryptCipher = Cipher.getInstance( transformation: "RSA");
+encryptCipher.init(Cipher.ENCRYPT_MODE, publicKey);
+byte[] encrypted = encryptCipher.doFinal(message.getBytes());
+
+String encoded = Base64.getEncoder().encodeToString(encrypted);
+System.out.println("Message chiffré (Base64) : "+ encoded);
+
+// Chargement de la clé privée depuis devoir.jks
+KeyStore ks = KeyStore.getInstance( type: "JKS");
+ks. load(new FileInputStream( name: "devoir.jks"), "123456".toCharArray());
+PrivateKey privatekey = (PrivateKey) ks.getKey( alias: "devoir", "123456".toCharArray());
+
+// Déchiffrement RSA
+Cipher decryptCipher = Cipher.getInstance( transformation: "RSA");
+decryptCipher.init(Cipher.DECRYPT_MODE, privateKey);
+byte[] decrypted = decryptCipher.doFinal(Base64.getDecoder().decode(encoded));
+
+System.out.println("Message déchiffré : " + new String(decrypted));
+    }
+    }

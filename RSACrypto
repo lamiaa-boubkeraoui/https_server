@@ -1,0 +1,37 @@
+import java.io.FileInputStream;
+import java.security.KeyStore;
+import java.security.PrivateKey;
+import java.util.Base64;
+public class RSACrypto {
+public static void main(String[] args) throws Exception {
+String message = "Devoir 3A LIA";
+
+// Charger la clé privée RSA depuis le keystore
+KeyStore ks = KeyStore.getInstance( type: "JKS");
+ks. load(new FileInputStream( name: "devoir.jks"), "123456".toCharArray());
+PrivateKey privateKey = (PrivateKey) ks.getKey( alias: "devoir", "123456".toCharArray());
+
+// Chiffrement RSA avec clé privée
+Cipher rsaCipher = Cipher.getInstance( transformation: "RSA");
+rsaCipher.init(Cipher.ENCRYPT_MODE, privateKey);
+byte[] rsaEncrypted = rsaCipher.doFinal(message.getBytes());
+String rsaEncoded = Base64.getEncoder().encodeToString(rsaEncrypted);
+System.out.println("Message chiffré avec RSA (clé privée) : " + rsaEncoded);
+// Simulation : créer une clé AES
+KeyGenerator keyGen = KeyGenerator.getInstance( algorithm: "AES");
+keyGen.init( keysize: 128);
+SecretKey aesKey = keyGen.generateKey();
+// Chiffrement AES du message
+Cipher aesCipher = Cipher.getInstance( transformation: "AES");
+aesCipher.init(Cipher.ENCRYPT_MODE, aesKey);
+byte[] aesEncryptedaesCipher.dofinal(message.getBytes());
+String aesEncoded
+System.out.println( "Message chiffré avec AES : " + aesEncoded),
+// Déchiffrement AES
+Cipher aesDecipher = Cipher.getInstance( transformation: "AES");
+aesDecipher.init(Cipher.DECRYPT_MODE, aesKey);
+byte[] aesDecrypted = aesDecipher.doFinal(Base64.getDecoder().decode(aesEncoded));
+System.out.println("Message déchiffré avec AES : " + new String(aesDecrypted));
+
+  }
+}
